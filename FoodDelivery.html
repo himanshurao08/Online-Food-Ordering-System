@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Food Ordering System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f8f9fa;
+}
+
+/* HEADER */
+header{
+    background:#dc3545;
+    color:#fff;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    font-size:22px;
+}
+
+.cart-btn{
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* FOOD CONTAINER */
+.container{
+    padding:30px;
+}
+
+.food-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.food-card{
+    background:#fff;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.food-card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:6px;
+}
+
+.food-card h3{
+    margin:10px 0;
+}
+
+.food-card p{
+    color:#555;
+}
+
+.food-card button{
+    background:#28a745;
+    color:#fff;
+    border:none;
+    padding:10px;
+    width:100%;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.food-card button:hover{
+    background:#218838;
+}
+
+/* CART MODAL */
+#cartModal{
+    display:none;
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.cart-content{
+    background:#fff;
+    width:90%;
+    max-width:400px;
+    margin:80px auto;
+    padding:20px;
+    border-radius:8px;
+}
+
+.cart-content h2{
+    margin-bottom:10px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+.total{
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.close{
+    background:red;
+    color:#fff;
+    border:none;
+    padding:5px 10px;
+    float:right;
+    cursor:pointer;
+    border-radius:4px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽 FoodExpress</h1>
+    <div class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</div>
+</header>
+
+<div class="container">
+    <div class="food-list" id="foodList"></div>
+</div>
+
+<!-- CART -->
+<div id="cartModal">
+    <div class="cart-content">
+        <button class="close" onclick="closeCart()">X</button>
+        <h2>Your Order</h2>
+        <div id="cartItems"></div>
+        <div class="total">Total: ₹<span id="totalPrice">0</span></div>
+    </div>
+</div>
+
+<script>
+const foods = [
+    {id:1, name:"Margherita Pizza", price:299, img:"https://via.placeholder.com/300"},
+    {id:2, name:"Burger", price:149, img:"https://via.placeholder.com/300"},
+    {id:3, name:"Pasta", price:249, img:"https://via.placeholder.com/300"},
+    {id:4, name:"Sandwich", price:129, img:"https://via.placeholder.com/300"},
+    {id:5, name:"French Fries", price:99, img:"https://via.placeholder.com/300"},
+    {id:6, name:"Cold Coffee", price:89, img:"https://via.placeholder.com/300"}
+];
+
+let cart = [];
+
+const foodList = document.getElementById("foodList");
+
+foods.forEach(food=>{
+    foodList.innerHTML += `
+        <div class="food-card">
+            <img src="${food.img}">
+            <h3>${food.name}</h3>
+            <p>₹${food.price}</p>
+            <button onclick="addToCart(${food.id})">Add to Cart</button>
+        </div>
+    `;
+});
+
+function addToCart(id){
+    const food = foods.find(f=>f.id===id);
+    cart.push(food);
+    updateCart();
+}
+
+function updateCart(){
+    document.getElementById("cartCount").innerText = cart.length;
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item=>{
+        total += item.price;
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name}</span>
+                <span>₹${item.price}</span>
+            </div>
+        `;
+    });
+
+    document.getElementById("totalPrice").innerText = total;
+}
+
+function openCart(){
+    document.getElementById("cartModal").style.display="block";
+}
+
+function closeCart(){
+    document.getElementById("cartModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
